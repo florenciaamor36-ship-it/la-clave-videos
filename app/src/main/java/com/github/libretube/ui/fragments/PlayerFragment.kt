@@ -623,8 +623,10 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
                     // clear search bar focus to avoid keyboard popups
                     baseActivity.clearSearchViewFocus()
+                    binding.player.requestRemoteFocus()
                 } else if (currentId == transitionEndId) {
                     commonPlayerViewModel.isMiniPlayerVisible.value = true
+                    binding.player.clearFocus()
                     // disable captions temporarily
                     binding.player.updateCurrentSubtitle(null)
                     disableController()
@@ -878,6 +880,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             )
             fullscreenDialog.show()
             playerView.currentWindow = fullscreenDialog.window
+            playerView.requestRemoteFocus()
         } else {
             binding.playerMotionLayout.addView(playerView)
             playerView.currentWindow = null
@@ -1463,7 +1466,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     }
 
     fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
-        return _binding?.player?.onKeyUp(keyCode, event) ?: false
+        val player = _binding?.player ?: return false
+        if (player.isTelevisionDevice && !player.isFocused) return false
+        return player.onKeyUp(keyCode, event)
     }
 
     override fun onDestroyView() {

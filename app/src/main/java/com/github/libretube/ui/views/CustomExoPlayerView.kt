@@ -2,6 +2,7 @@ package com.github.libretube.ui.views
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Color
@@ -133,6 +134,9 @@ class CustomExoPlayerView(
     private val resizeModes: List<ResizeBottomSheetItem> = ResizeBottomSheetItem.entries
 
     private val activity get() = context as BaseActivity
+    val isTelevisionDevice: Boolean by lazy {
+        context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+    }
 
     private val supportFragmentManager
         get() = activity.supportFragmentManager
@@ -188,6 +192,12 @@ class CustomExoPlayerView(
                 if (isFullscreen()) playerCallback.toggleFullscreen()
             }
         )
+        if (isTelevisionDevice) {
+            // Let the playback surface participate in D-pad focus when there is no
+            // focused control. Phones keep the existing touch-first behavior.
+            isFocusable = true
+            isFocusableInTouchMode = true
+        }
     }
 
     fun initialize(
@@ -1385,6 +1395,10 @@ class CustomExoPlayerView(
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
+        // Activity-level key forwarding must not steal D-pad movement from lists,
+        // chips, or buttons on Android TV. Only the focused player surface handles it.
+        if (isTelevisionDevice && !isFocused) return false
+
         when (keyCode) {
             KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
                 player?.togglePlayPauseState()
@@ -1396,6 +1410,12 @@ class CustomExoPlayerView(
 
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> {
                 rewind()
+            }
+
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                if (!isTelevisionDevice) return false
+                showController()
+                player?.togglePlayPauseState()
             }
 
             KeyEvent.KEYCODE_N, KeyEvent.KEYCODE_NAVIGATE_NEXT -> {
@@ -1461,6 +1481,10 @@ class CustomExoPlayerView(
         }
 
         updateDisplayedDuration()
+    }
+
+    fun requestRemoteFocus() {
+        if (isTelevisionDevice) post { requestFocus() }
     }
 
     fun getWindow(): Window = currentWindow ?: activity.window
