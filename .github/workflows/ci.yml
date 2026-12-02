@@ -48,11 +48,15 @@ jobs:
           keyStorePassword: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           keyPassword: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
-      - name: Upload APK
+      - name: Upload APK for preview testing
         uses: actions/upload-artifact@v6
         with:
-          name: app
-          path: app/build/outputs/apk/debug/app-debug-signed.apk
+          name: clave-video-tv-preview
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/app-debug-signed.apk
+          if-no-files-found: warn
+          retention-days: 14
 
   release-nightly:
     if: github.ref_name == 'master'
