@@ -37,6 +37,10 @@ jobs:
         run: |
           ./gradlew assembleDebug
 
+      - name: Run unit tests
+        run: |
+          ./gradlew testDebugUnitTest
+
       - name: Sign Apk
         continue-on-error: true
         id: sign_apk
