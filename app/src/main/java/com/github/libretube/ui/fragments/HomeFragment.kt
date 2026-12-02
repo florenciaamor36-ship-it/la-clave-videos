@@ -2,12 +2,6 @@ package com.github.libretube.ui.fragments
 
 import android.content.Intent
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
-import android.view.Gravity
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isGone
@@ -54,10 +48,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private val watchingAdapter = VideoCardsAdapter(columnWidthDp = 250f)
     private val bookmarkAdapter = CarouselPlaylistAdapter(PlaylistType.PUBLIC)
     private val playlistAdapter = CarouselPlaylistAdapter(PlaylistType.PRIVATE)
-    private val promoHandler = Handler(Looper.getMainLooper())
-    private var promoTimer: Runnable? = null
-    private var promoDialog: androidx.appcompat.app.AlertDialog? = null
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentHomeBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
@@ -65,8 +55,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.claveWhatsappPromo.setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492235590910")))
         }
-        if (savedInstanceState == null) view.post { if (isAdded) showClavePromo() }
-
         binding.bookmarksRV.layoutManager = CarouselLayoutManager(UncontainedCarouselStrategy())
         binding.playlistsRV.layoutManager = CarouselLayoutManager(UncontainedCarouselStrategy())
 
@@ -188,74 +176,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     override fun onDestroyView() {
-        promoTimer?.let(promoHandler::removeCallbacks)
-        promoTimer = null
-        promoDialog?.dismiss()
-        promoDialog = null
         super.onDestroyView()
         _binding = null
-    }
-
-    private fun showClavePromo() {
-        val context = requireContext()
-        val adIndex = (1..11).random()
-        val imageId = resources.getIdentifier("clave_ad_%02d".format(adIndex), "drawable", context.packageName)
-        val content = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(20, 12, 20, 8)
-        }
-        val image = ImageView(context).apply {
-            setImageResource(imageId)
-            adjustViewBounds = true
-            contentDescription = getString(R.string.clave_promo_title)
-            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
-        }
-        val close = com.google.android.material.button.MaterialButton(context).apply {
-            text = getString(R.string.clave_ad_close)
-            visibility = View.GONE
-            isEnabled = false
-        }
-        val countdown = TextView(context).apply {
-            gravity = Gravity.CENTER
-            textSize = 14f
-            setPadding(0, 12, 0, 8)
-            text = getString(R.string.clave_ad_seconds, 5)
-        }
-        content.addView(image, LinearLayout.LayoutParams(-1, -2))
-        content.addView(countdown, LinearLayout.LayoutParams(-1, -2))
-        content.addView(close, LinearLayout.LayoutParams(-2, -2).apply { gravity = Gravity.END })
-        val dialog = MaterialAlertDialogBuilder(context)
-            .setTitle(R.string.clave_promo_title)
-            .setView(content)
-            .setCancelable(false)
-            .create()
-        promoDialog = dialog
-        dialog.setCanceledOnTouchOutside(false)
-        dialog.setOnDismissListener {
-            promoTimer?.let(promoHandler::removeCallbacks)
-            promoTimer = null
-            promoDialog = null
-        }
-        close.setOnClickListener { dialog.dismiss() }
-        dialog.setOnShowListener {
-            var remaining = 5
-            val timer = object : Runnable {
-                override fun run() {
-                    remaining--
-                    if (remaining <= 0) {
-                        countdown.visibility = View.GONE
-                        close.visibility = View.VISIBLE
-                        close.isEnabled = true
-                    } else {
-                        countdown.text = getString(R.string.clave_ad_seconds, remaining)
-                        promoHandler.postDelayed(this, 1000L)
-                    }
-                }
-            }
-            promoTimer = timer
-            promoHandler.postDelayed(timer, 1000L)
-        }
-        dialog.show()
     }
 
     private fun fetchHomeFeed() {

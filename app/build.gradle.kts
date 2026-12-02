@@ -74,7 +74,6 @@ android {
         getByName("debug") {
             isDebuggable = true
             applicationIdSuffix = ".debug"
-            resValue("string", "app_name", "Clave Video Debug")
         }
     }
 
