@@ -8,6 +8,13 @@
 
     <string name="save">Guardar</string>
     <string name="download">Descargar</string>
+    <string name="video_with_audio">Video con audio</string>
+    <string name="audio_only">Solo audio</string>
+    <string name="download_no_selection">No descargar</string>
+    <string name="download_video_audio_unavailable">No hay video con audio disponible</string>
+    <string name="download_audio_unavailable">No hay audio disponible</string>
+    <string name="download_video_audio_option">%1$s · audio %2$s · %3$s</string>
+    <string name="download_audio_option">%1$s · %2$s · %3$s</string>
     <string name="subscribe">Suscribirse</string>
     <string name="unsubscribe">Desuscribirse</string>
     <string name="share">Compartir</string>

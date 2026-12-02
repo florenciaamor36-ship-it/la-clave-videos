@@ -16,6 +16,13 @@
     <string name="unsubscribe">Unsubscribe</string>
     <string name="share">Share</string>
     <string name="download">Download</string>
+    <string name="video_with_audio">Video with audio</string>
+    <string name="audio_only">Audio only</string>
+    <string name="download_no_selection">Do not download</string>
+    <string name="download_video_audio_unavailable">No video with audio available</string>
+    <string name="download_audio_unavailable">No audio available</string>
+    <string name="download_video_audio_option">%1$s · audio %2$s · %3$s</string>
+    <string name="download_audio_option">%1$s · %2$s · %3$s</string>
     <string name="save">Save</string>
     <string name="username">Username</string>
     <string name="password">Password</string>

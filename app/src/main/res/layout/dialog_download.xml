@@ -41,14 +41,14 @@
         android:id="@+id/video_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:hint="@string/video"
+        app:hint="@string/video_with_audio"
         app:icon="@drawable/ic_video" />
 
     <com.github.libretube.ui.views.DropdownMenu
         android:id="@+id/audio_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:hint="@string/audio"
+        app:hint="@string/audio_only"
         app:icon="@drawable/ic_audio" />
 
     <com.github.libretube.ui.views.DropdownMenu
