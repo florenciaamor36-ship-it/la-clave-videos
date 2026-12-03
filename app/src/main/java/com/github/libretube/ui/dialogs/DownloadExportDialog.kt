@@ -61,7 +61,7 @@ class DownloadExportDialog : DialogFragment() {
                     onError = { exportException ->
                         exportException.printStackTrace()
                         activity.toastFromMainThread(exportException.message.orEmpty())
-                        dismiss()
+                        activity.runOnUiThread { dismiss() }
                     }
                 )
             }
@@ -94,12 +94,17 @@ class DownloadExportDialog : DialogFragment() {
                 it.getButton(Dialog.BUTTON_POSITIVE)?.isGone = true
             }
 
+        val hostActivity = requireActivity()
         CoroutineScope(Dispatchers.IO).launch {
             exportDownload(videoId, outputUri) {
-                dialog.setTitle(R.string.exportsuccess)
-                // remove loading indicator and show button to close dialog
-                loadingIndicator.isGone = true
-                dialog.getButton(Dialog.BUTTON_POSITIVE)?.isVisible = true
+                // MediaExporter may invoke this callback on a worker thread.
+                hostActivity.runOnUiThread {
+                    if (!dialog.isShowing) return@runOnUiThread
+                    dialog.setTitle(R.string.exportsuccess)
+                    // remove loading indicator and show button to close dialog
+                    loadingIndicator.isGone = true
+                    dialog.getButton(Dialog.BUTTON_POSITIVE)?.isVisible = true
+                }
             }
         }
 
