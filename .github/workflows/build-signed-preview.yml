@@ -2,6 +2,9 @@ name: Build permanently signed preview APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - zapia/tv-compat-fixes-preview
 
 permissions:
   contents: read
