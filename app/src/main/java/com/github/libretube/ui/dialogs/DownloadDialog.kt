@@ -255,12 +255,25 @@ class DownloadDialog : DialogFragment() {
             binding.videoSpinner.selectedItemPosition = previousVideo + 1
             binding.audioSpinner.selectedItemPosition = 0
         } else {
-            getStreamSelection(
+            val previousAudio = getStreamSelection(
                 audioOnlyProfiles,
                 getSel(AUDIO_DOWNLOAD_QUALITY),
                 getSel(AUDIO_DOWNLOAD_FORMAT)
-            )?.let {
-                binding.audioSpinner.selectedItemPosition = it + 1
+            )
+            if (previousAudio != null) {
+                binding.audioSpinner.selectedItemPosition = previousAudio + 1
+            } else {
+                // First-use default: 144p video+paired audio, or the lowest real
+                // video resolution available. Audio-only also starts at its lowest
+                // real quality; no quality is fabricated when the source lacks it.
+                val defaultVideo = DownloadStreamProfiles.defaultVideoProfileIndex(videoProfiles)
+                if (defaultVideo != null) {
+                    binding.videoSpinner.selectedItemPosition = defaultVideo + 1
+                } else {
+                    DownloadStreamProfiles.defaultAudioOnlyProfileIndex(audioOnlyProfiles)?.let {
+                        binding.audioSpinner.selectedItemPosition = it + 1
+                    }
+                }
             }
         }
 

@@ -53,6 +53,21 @@ internal object DownloadStreamProfiles {
             .toList()
     }
 
+    /** Selects the real 144p option, or the lowest actual resolution if 144p is absent. */
+    fun defaultVideoProfileIndex(profiles: List<PipedStream>): Int? {
+        if (profiles.isEmpty()) return null
+        profiles.indexOfFirst { (it.height ?: it.quality.getWhileDigit()) == 144 }
+            .takeIf { it >= 0 }
+            ?.let { return it }
+        return profiles.indices.minByOrNull {
+            profiles[it].height ?: profiles[it].quality.getWhileDigit() ?: Int.MAX_VALUE
+        }
+    }
+
+    /** Audio-only choices are sorted high-to-low; default to the lowest available choice. */
+    fun defaultAudioOnlyProfileIndex(profiles: List<PipedStream>): Int? =
+        profiles.lastIndex.takeIf { it >= 0 }
+
     fun defaultAudioForVideo(
         streams: List<PipedStream>,
         preferredLanguage: String?

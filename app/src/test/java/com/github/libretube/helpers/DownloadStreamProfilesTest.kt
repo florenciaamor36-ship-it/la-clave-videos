@@ -44,6 +44,21 @@ class DownloadStreamProfilesTest {
     }
 
     @Test
+    fun defaultVideoSelectionPrefers144pAndFallsBackToLowestRealResolution() {
+        val choices = listOf(video("1080p", 1080, 5_000), video("480p", 480, 1_000), video("144p", 144, 250))
+        assertEquals(2, DownloadStreamProfiles.defaultVideoProfileIndex(choices))
+        assertEquals(1, DownloadStreamProfiles.defaultVideoProfileIndex(choices.take(2)))
+        assertEquals(null, DownloadStreamProfiles.defaultVideoProfileIndex(emptyList()))
+    }
+
+    @Test
+    fun defaultAudioOnlySelectionUsesLowestAvailableQuality() {
+        val choices = listOf(audio("192 kbps", "es", 192_000), audio("96 kbps", "es", 96_000))
+        assertEquals(1, DownloadStreamProfiles.defaultAudioOnlyProfileIndex(choices))
+        assertEquals(null, DownloadStreamProfiles.defaultAudioOnlyProfileIndex(emptyList()))
+    }
+
+    @Test
     fun defaultVideoAudioUsesSavedLanguageOrFallsBackToAvailableTrack() {
         val streams = listOf(audio("128 kbps", "en", 128_000), audio("128 kbps", "es", 128_000))
 
