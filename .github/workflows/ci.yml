@@ -16,7 +16,7 @@ on:
       - ".github/**/*.md"
 
 jobs:
-  debug-builds:
+  android-release-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -35,7 +35,7 @@ jobs:
 
       - name: Compile
         run: |
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Run unit tests
         run: |
@@ -45,7 +45,7 @@ jobs:
         id: sign_apk
         uses: ilharp/sign-android-release@v2
         with:
-          releaseDir: app/build/outputs/apk/debug
+          releaseDir: app/build/outputs/apk/release
           signingKey: ${{ secrets.ANDROID_SIGNING_KEY }}
           keyAlias: ${{ secrets.ANDROID_KEY_ALIAS }}
           keyStorePassword: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -64,14 +64,14 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    needs: debug-builds
+    needs: android-release-build
     steps:
       - uses: actions/checkout@v6
 
-      - name: Download Debug APK
+      - name: Download signed APK
         uses: actions/download-artifact@v5
         with:
-          name: app
+          name: clave-video-tv-preview
           path: .
 
       - name: Get Date and Time
@@ -92,7 +92,7 @@ jobs:
           prerelease: true
           allowUpdates: true
           updateOnlyUnreleased: true
-          artifacts: app-debug-signed.apk
+          artifacts: app-release-signed.apk
           name: LibreTube Nightly ${{ env.DATE }}
           body: |
             LibreTube Nightly build from ${{ env.DATE }} ${{ env.TIME }}

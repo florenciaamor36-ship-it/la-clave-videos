@@ -58,6 +58,7 @@ import com.github.libretube.repo.DownloadProgressResult
 import com.github.libretube.repo.DownloadProvider
 import com.github.libretube.repo.RawByteStreamDownloadProvider
 import com.github.libretube.repo.SabrDownloadProvider
+import com.github.libretube.util.DownloadPublisher
 import com.github.libretube.ui.activities.MainActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -295,11 +296,13 @@ class DownloadService : LifecycleService() {
         val sink = item.path.sink(StandardOpenOption.APPEND).buffer()
         var totalRead = item.path.fileSize()
         var numberOfTries = 0
+        var completedSuccessfully = false
         while (downloadQueue[item.id] && !item.isFinished) {
             try {
                 when (val result = downloadProvider.downloadNextChunk(item, sink)) {
                     DownloadProgressResult.DownloadComplete -> {
                         setPauseNotification(notificationBuilder, item, true)
+                        completedSuccessfully = true
                         _downloadFlow.emit(item.id to DownloadStatus.Completed)
                         downloadQueue[item.id] = false
                         break
@@ -341,6 +344,15 @@ class DownloadService : LifecycleService() {
         withContext(Dispatchers.IO) {
             sink.flush()
             sink.close()
+        }
+
+        if (completedSuccessfully) {
+            runCatching {
+                DownloadPublisher.publish(this@DownloadService, item.path, item.fileName, item.type)
+            }.onFailure { error ->
+                Log.e(TAG(), "Could not publish completed download to Downloads/Clave Video", error)
+                toastFromMainThread(getString(R.string.unknown_error))
+            }
         }
 
         // start the next download if there are any remaining ones enqueued

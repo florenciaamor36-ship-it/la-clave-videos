@@ -181,6 +181,27 @@ object PreferenceHelper {
         PreferenceMigration(12, 13) {
             remove("selected_share_host")
             remove("unlimited_search_history")
+        },
+        PreferenceMigration(13, 14) {
+            // Use the requested low-bandwidth defaults for existing installations too.
+            if (getString(PreferenceKeys.DEFAULT_RESOLUTION, "").isBlank()) {
+                putString(PreferenceKeys.DEFAULT_RESOLUTION, "144p")
+            }
+            if (getString(PreferenceKeys.DEFAULT_RESOLUTION_MOBILE, "").isBlank()) {
+                putString(PreferenceKeys.DEFAULT_RESOLUTION_MOBILE, "144p")
+            }
+            if (getString("default_res_no_fullscreen", "").isBlank()) {
+                putString("default_res_no_fullscreen", "144p")
+            }
+            if (getString("default_res_mobile_no_fullscreen", "").isBlank()) {
+                putString("default_res_mobile_no_fullscreen", "144p")
+            }
+            if (getString(PreferenceKeys.PLAYER_AUDIO_QUALITY, "auto") == "auto") {
+                putString(PreferenceKeys.PLAYER_AUDIO_QUALITY, "worst")
+            }
+            if (getString(PreferenceKeys.PLAYER_AUDIO_QUALITY_MOBILE, "auto") == "auto") {
+                putString(PreferenceKeys.PLAYER_AUDIO_QUALITY_MOBILE, "worst")
+            }
         }
     )
 

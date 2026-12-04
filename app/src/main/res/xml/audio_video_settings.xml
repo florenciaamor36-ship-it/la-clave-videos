@@ -6,7 +6,7 @@
 
         <ListPreference
             android:icon="@drawable/ic_hd"
-            app:defaultValue=""
+            app:defaultValue="144p"
             app:entries="@array/defres"
             app:entryValues="@array/defresValue"
             app:key="default_res"
@@ -15,7 +15,7 @@
 
         <ListPreference
             android:icon="@drawable/ic_fullscreen"
-            app:defaultValue=""
+            app:defaultValue="144p"
             app:entries="@array/defresNoPortrait"
             app:entryValues="@array/defresValue"
             app:key="default_res_no_fullscreen"
@@ -24,7 +24,7 @@
 
         <ListPreference
             android:icon="@drawable/ic_headphones"
-            app:defaultValue="auto"
+            app:defaultValue="worst"
             app:entries="@array/audioQuality"
             app:entryValues="@array/audioQualityValues"
             app:key="player_audio_quality"
@@ -37,7 +37,7 @@
 
         <ListPreference
             android:icon="@drawable/ic_hd"
-            app:defaultValue=""
+            app:defaultValue="144p"
             app:entries="@array/defres"
             app:entryValues="@array/defresValue"
             app:key="default_res_mobile"
@@ -46,7 +46,7 @@
 
         <ListPreference
             android:icon="@drawable/ic_fullscreen"
-            app:defaultValue=""
+            app:defaultValue="144p"
             app:entries="@array/defresNoPortrait"
             app:entryValues="@array/defresValue"
             app:key="default_res_mobile_no_fullscreen"
@@ -55,7 +55,7 @@
 
         <ListPreference
             android:icon="@drawable/ic_headphones"
-            app:defaultValue="auto"
+            app:defaultValue="worst"
             app:entries="@array/audioQuality"
             app:entryValues="@array/audioQualityValues"
             app:key="player_audio_quality_mobile"
