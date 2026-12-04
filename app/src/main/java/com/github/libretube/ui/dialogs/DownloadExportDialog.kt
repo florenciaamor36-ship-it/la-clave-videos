@@ -1,11 +1,9 @@
 package com.github.libretube.ui.dialogs
 
 import android.app.Dialog
-import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.annotation.OptIn
-import androidx.core.net.toUri
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
@@ -15,7 +13,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.enums.FileType
 import com.github.libretube.extensions.toAndroidUri
-import com.github.libretube.extensions.toastFromMainThread
+import com.github.libretube.util.DownloadPublisher
 import com.github.libretube.util.MediaExporter
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.loadingindicator.LoadingIndicator
@@ -27,39 +25,30 @@ import java.io.IOException
 
 class DownloadExportDialog : DialogFragment() {
     @OptIn(UnstableApi::class)
-    private suspend fun exportDownload(
-        activity: android.app.Activity,
-        videoId: String,
-        outputUri: Uri,
-        onCompletion: () -> Unit,
-        onError: (Throwable) -> Unit
-    ) {
+    private suspend fun exportDownload(context: android.content.Context, videoId: String, onCompletion: (String) -> Unit, onError: (Throwable) -> Unit) {
         val download = DatabaseHolder.Database.downloadDao().getDownloadById(videoId)
             ?: throw IOException("Downloaded item could not be found")
         val video = download.downloadItems.firstOrNull { it.type == FileType.VIDEO }
         val audio = download.downloadItems.firstOrNull { it.type == FileType.AUDIO }
         if (audio == null && video == null) throw IOException("No audio or video file to export")
 
-        if (audio != null && video != null) {
-            // Keep the picker URI open because some document providers expire it after a delay.
-            val outputStream = activity.contentResolver.openOutputStream(outputUri)
-                ?: throw IOException("Could not open the selected destination")
-            val tempFile = File.createTempFile("mux", ".mp4", activity.cacheDir)
-            try {
+        when {
+            audio != null && video != null -> {
+                val outputName = DownloadPublisher.safeMp4Name(download.download.title)
+                val tempFile = File.createTempFile("clave-export-", ".mp4", context.cacheDir)
                 MediaExporter.muxMedia(
-                    activity,
+                    context,
                     audio.path.toAndroidUri(),
                     video.path.toAndroidUri(),
                     tempFile.path,
                     onCompletion = {
                         CoroutineScope(Dispatchers.IO).launch {
                             try {
-                                val inputStream = activity.contentResolver.openInputStream(tempFile.toUri())
-                                    ?: throw IOException("Could not read the exported file")
-                                MediaExporter.copyFileContents(inputStream, outputStream)
-                                onCompletion()
+                                DownloadPublisher.publish(
+                                    context, tempFile.toPath(), outputName, FileType.VIDEO
+                                )
+                                onCompletion("Descargas/Clave Video/$outputName")
                             } catch (error: Throwable) {
-                                runCatching { outputStream.close() }
                                 onError(error)
                             } finally {
                                 tempFile.delete()
@@ -67,28 +56,27 @@ class DownloadExportDialog : DialogFragment() {
                         }
                     },
                     onError = { error ->
-                        runCatching { outputStream.close() }
                         tempFile.delete()
                         onError(error)
                     }
                 )
-            } catch (error: Throwable) {
-                runCatching { outputStream.close() }
-                tempFile.delete()
-                throw error
             }
-        } else {
-            val item = video ?: audio ?: throw IOException("No file to export")
-            MediaExporter.copyFileContents(activity, item.path.toAndroidUri(), outputUri)
-            onCompletion()
+            video != null -> {
+                val name = video.fileName
+                DownloadPublisher.publish(context, video.path, name, FileType.VIDEO)
+                onCompletion("Descargas/Clave Video/$name")
+            }
+            audio != null -> {
+                val name = audio.fileName
+                DownloadPublisher.publish(context, audio.path, name, FileType.AUDIO)
+                onCompletion("Descargas/Clave Video/$name")
+            }
         }
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val videoId = requireArguments().getString(IntentData.videoId)
             ?: throw IllegalArgumentException("Missing video id")
-        val outputUri = requireArguments().getString(IntentData.outputUri)?.toUri()
-            ?: throw IllegalArgumentException("Missing export destination")
 
         isCancelable = false
         val loadingIndicator = LoadingIndicator(requireContext())
@@ -99,18 +87,18 @@ class DownloadExportDialog : DialogFragment() {
             .setCancelable(false)
             .show()
             .also { it.getButton(Dialog.BUTTON_POSITIVE)?.isGone = true }
-
         val hostActivity = requireActivity()
+
+        val appContext = requireContext().applicationContext
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 exportDownload(
-                    hostActivity,
+                    appContext,
                     videoId,
-                    outputUri,
-                    onCompletion = {
+                    onCompletion = { destination ->
                         hostActivity.runOnUiThread {
                             if (!dialog.isShowing || hostActivity.isFinishing) return@runOnUiThread
-                            dialog.setTitle(R.string.exportsuccess)
+                            dialog.setTitle("Exportado a $destination")
                             loadingIndicator.isGone = true
                             dialog.getButton(Dialog.BUTTON_POSITIVE)?.isVisible = true
                         }
@@ -128,7 +116,11 @@ class DownloadExportDialog : DialogFragment() {
         Log.e(TAG, "Could not export download", error)
         activity.runOnUiThread {
             if (dialog.isShowing) dialog.dismiss()
-            activity.toastFromMainThread(error.localizedMessage ?: getString(R.string.unknown_error))
+            android.widget.Toast.makeText(
+                activity,
+                error.localizedMessage ?: activity.getString(R.string.unknown_error),
+                android.widget.Toast.LENGTH_LONG
+            ).show()
         }
     }
 

@@ -18,6 +18,13 @@ import kotlinx.coroutines.withContext
 object DownloadPublisher {
     private const val FOLDER_NAME = "Clave Video"
 
+    fun safeMp4Name(title: String): String {
+        val base = title.replace(Regex("[\\/:*?\"<>|\\p{Cntrl}]"), " ")
+            .replace(Regex("\\s+"), " ").trim().trim('.')
+            .take(120).ifBlank { "video" }
+        return "$base.mp4"
+    }
+
     suspend fun publish(context: Context, source: Path, fileName: String, type: FileType): Uri? =
         withContext(Dispatchers.IO) {
             val safeName = File(fileName).name.takeIf { it.isNotBlank() }
