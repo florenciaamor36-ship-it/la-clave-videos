@@ -65,7 +65,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         super.onViewCreated(view, savedInstanceState)
 
         val openWhatsapp = View.OnClickListener {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492235590910")))
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492235590910?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20internet%20limitado%20para%20Personal%20y%20Claro.%20Vengo%20desde%20la%20app%20Clave%20Video.")))
         }
         binding.claveWhatsappPromo.setOnClickListener(openWhatsapp)
         for (index in 0 until binding.claveWhatsappPromo.childCount) {
