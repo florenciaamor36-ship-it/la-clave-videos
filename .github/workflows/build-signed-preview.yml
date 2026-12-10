@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - zapia/tv-compat-fixes-preview
+      - zapia/clave-video-ads-preview
 
 permissions:
   contents: read
