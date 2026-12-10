@@ -2,8 +2,11 @@ package com.github.libretube.ui.fragments
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.os.Bundle
 import android.view.View
+import android.widget.ViewFlipper
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -48,6 +51,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private val watchingAdapter = VideoCardsAdapter(columnWidthDp = 250f)
     private val bookmarkAdapter = CarouselPlaylistAdapter(PlaylistType.PUBLIC)
     private val playlistAdapter = CarouselPlaylistAdapter(PlaylistType.PRIVATE)
+    private val promoHandler = Handler(Looper.getMainLooper())
+    private val promoAdvance = object : Runnable {
+        override fun run() {
+            _binding?.claveWhatsappPromo?.let { flipper ->
+                if (flipper.childCount > 1) flipper.showNext()
+                promoHandler.postDelayed(this, 5000L)
+            }
+        }
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentHomeBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
@@ -55,6 +67,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.claveWhatsappPromo.setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492235590910")))
         }
+        binding.claveWhatsappPromo.setAutoStart(false)
+        binding.claveWhatsappPromo.displayedChild = 0
+        promoHandler.removeCallbacks(promoAdvance)
+        promoHandler.postDelayed(promoAdvance, 5000L)
         binding.bookmarksRV.layoutManager = CarouselLayoutManager(UncontainedCarouselStrategy())
         binding.playlistsRV.layoutManager = CarouselLayoutManager(UncontainedCarouselStrategy())
 
@@ -176,6 +192,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     override fun onDestroyView() {
+        promoHandler.removeCallbacks(promoAdvance)
         super.onDestroyView()
         _binding = null
     }

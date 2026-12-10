@@ -2,6 +2,7 @@
 <resources>
     <string name="clave_promo_title">Un mensaje de La Clave Argentina</string>
     <string name="clave_whatsapp">Contactar por WhatsApp</string>
+    <string name="clave_ad_carousel">Anuncios de La Clave Argentina</string>
     <string name="clave_ad_seconds">Anuncio • %1$d s</string>
     <string name="clave_ad_close">Cerrar</string>
 
