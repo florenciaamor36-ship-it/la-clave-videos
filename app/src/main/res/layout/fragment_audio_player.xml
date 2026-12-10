@@ -135,6 +135,56 @@
                 android:layout_marginTop="10dp"
                 android:textSize="18sp" />
 
+            <ViewFlipper
+                android:id="@+id/claveAudioAdCarousel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:contentDescription="@string/clave_ad_story"
+                android:flipInterval="6000"
+                android:autoStart="true"
+                android:inAnimation="@android:anim/fade_in"
+                android:outAnimation="@android:anim/fade_out">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/clave_ad_story"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/clave_story_ad_01" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/clave_ad_story"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/clave_story_ad_02" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/clave_ad_story"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/clave_story_ad_03" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/clave_ad_story"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/clave_story_ad_04" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/clave_ad_story"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/clave_story_ad_05" />
+            </ViewFlipper>
+
         </LinearLayout>
 
         <LinearLayout
