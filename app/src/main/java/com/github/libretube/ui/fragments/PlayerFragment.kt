@@ -404,6 +404,13 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentPlayerBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
+        val openWhatsapp = View.OnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, "https://wa.me/5492235590910".toUri()))
+        }
+        binding.clavePlaybackAdCarousel.setOnClickListener(openWhatsapp)
+        for (index in 0 until binding.clavePlaybackAdCarousel.childCount) {
+            binding.clavePlaybackAdCarousel.getChildAt(index).setOnClickListener(openWhatsapp)
+        }
 
         // manually apply additional padding for edge-to-edge compatibility
         activity?.getSystemInsets()?.let { systemBars ->

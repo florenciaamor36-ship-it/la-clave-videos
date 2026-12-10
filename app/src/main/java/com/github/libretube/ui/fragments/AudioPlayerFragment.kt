@@ -1,5 +1,6 @@
 package com.github.libretube.ui.fragments
 
+import android.content.Intent
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.net.Uri
@@ -111,6 +112,13 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentAudioPlayerBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
+        val openWhatsapp = View.OnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492235590910")))
+        }
+        binding.claveAudioAdCarousel.setOnClickListener(openWhatsapp)
+        for (index in 0 until binding.claveAudioAdCarousel.childCount) {
+            binding.claveAudioAdCarousel.getChildAt(index).setOnClickListener(openWhatsapp)
+        }
 
         // manually apply additional padding for edge-to-edge compatibility
         activity.getSystemInsets()?.let { systemBars ->

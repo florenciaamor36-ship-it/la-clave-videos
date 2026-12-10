@@ -2,9 +2,6 @@ name: Build permanently signed preview APK
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - zapia/clave-video-ads-preview
 
 permissions:
   contents: read

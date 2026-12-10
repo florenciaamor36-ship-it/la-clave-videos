@@ -64,8 +64,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         _binding = FragmentHomeBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
 
-        binding.claveWhatsappPromo.setOnClickListener {
+        val openWhatsapp = View.OnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492235590910")))
+        }
+        binding.claveWhatsappPromo.setOnClickListener(openWhatsapp)
+        for (index in 0 until binding.claveWhatsappPromo.childCount) {
+            binding.claveWhatsappPromo.getChildAt(index).setOnClickListener(openWhatsapp)
         }
         binding.claveWhatsappPromo.setAutoStart(false)
         binding.claveWhatsappPromo.displayedChild = 0
