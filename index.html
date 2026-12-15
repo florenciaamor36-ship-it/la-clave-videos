@@ -20,7 +20,7 @@
     </header>
     <main id="inicio">
       <section class="hero">
-        <div class="hero-copy"><p class="eyebrow">TU CENTRO DE VIDEO</p><h1>Todo listo para<br><span>darle play.</span></h1><p class="intro">Buscá videos, reproducilos con el reproductor oficial o abrí archivos propios desde la PC.</p></div>
+        <div class="hero-copy"><p class="eyebrow">TU CENTRO DE VIDEO</p><h1>Todo listo para<br><span>darle play.</span></h1><p class="intro">Buscá y mirá videos acá con el reproductor oficial de YouTube, o abrí archivos propios desde la PC.</p></div>
         <div class="hero-orb" aria-hidden="true"><div class="orb-inner">▶</div></div>
       </section>
       <nav class="tabs" aria-label="Secciones">
@@ -29,9 +29,11 @@
       <section id="panel-youtube" class="panel active">
         <div class="section-heading"><div><p class="eyebrow">REPRODUCTOR OFICIAL</p><h2>Videos de YouTube</h2></div><span class="safe-chip">Reproductor oficial</span></div>
         <form id="searchForm" class="search-row"><label class="sr-only" for="query">Buscar en YouTube</label><input id="query" type="search" placeholder="¿Qué querés mirar?" required><button class="primary-btn" type="submit">Buscar</button></form>
-        <p class="hint">La reproducción se realiza dentro de la app con el reproductor oficial. La búsqueda integrada requiere la YouTube Data API y una clave configurada por el propietario del proyecto; esta versión no tiene una. No descarga videos de YouTube.</p><p id="searchNotice" class="inline-error" role="status" hidden></p>
+        <p class="hint">Buscá acá y reproducí en el reproductor oficial, sin salir de esta página. Para activar la búsqueda hace falta tu propia clave gratuita de YouTube Data API v3, que se guarda solo en este navegador.</p>
+        <details class="api-setup"><summary>Configurar búsqueda de YouTube</summary><p>Creá una clave de YouTube Data API v3 en Google Cloud y restringila a este sitio (HTTP referrer) y a YouTube Data API v3. La clave queda en este navegador; Google la recibe al buscar. No uses una clave privada o de otro proyecto.</p><div class="search-row"><label class="sr-only" for="apiKey">Clave de YouTube Data API</label><input id="apiKey" type="password" autocomplete="off" placeholder="Pegá tu clave API acá"><button class="primary-btn" id="saveApiKey" type="button">Guardar en este navegador</button></div><p id="keyStatus" class="hint small" role="status"></p></details>
+        <p id="searchNotice" class="inline-error" role="status" hidden></p><div id="searchResults" class="search-results" aria-live="polite"></div><button id="loadMore" class="more-btn" type="button" hidden>Ver más resultados</button>
         <form id="youtubeUrlForm" class="search-row youtube-link-form"><label class="sr-only" for="youtubeUrl">Enlace de YouTube</label><input id="youtubeUrl" type="url" placeholder="O pegá acá un enlace de YouTube" required><button class="primary-btn" type="submit">Reproducir</button></form>
-        <div class="youtube-stage" id="youtubeStage"><div class="yt-icon">▶</div><p>Pegá el enlace de un video de YouTube para verlo acá<br>con el reproductor oficial.</p><button id="openYoutube" class="text-btn">Abrir YouTube ↗</button></div>
+        <div class="youtube-stage" id="youtubeStage"><div class="yt-icon">▶</div><p>Elegí un resultado de búsqueda o pegá un enlace<br>para verlo acá con el reproductor oficial.</p></div>
       </section>
       <section id="panel-local" class="panel">
         <div class="section-heading"><div><p class="eyebrow">EN ESTE DISPOSITIVO</p><h2>Reproducí tus archivos</h2></div><span class="safe-chip">Privado</span></div>
