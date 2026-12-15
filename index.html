@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Reproductor web de La Clave Video para PC: reproducí archivos locales y videos de YouTube en su reproductor oficial.">
+  <title>La Clave Video · Web PC</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="La Clave Video, inicio">
+        <span class="brand-mark">▶</span><span>LA CLAVE <b>VIDEO</b></span>
+      </a>
+      <div class="top-actions"><span class="pc-label">EDICIÓN PC</span><button id="installBtn" class="install-btn" hidden>Instalar app</button></div>
+    </header>
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy"><p class="eyebrow">TU CENTRO DE VIDEO</p><h1>Todo listo para<br><span>darle play.</span></h1><p class="intro">Buscá en YouTube, reproducí tus archivos desde la PC o abrí un enlace directo de video.</p></div>
+        <div class="hero-orb" aria-hidden="true"><div class="orb-inner">▶</div></div>
+      </section>
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" data-panel="youtube">YouTube</button><button class="tab" data-panel="local">Mis archivos</button><button class="tab" data-panel="url">Enlace directo</button>
+      </nav>
+      <section id="panel-youtube" class="panel active">
+        <div class="section-heading"><div><p class="eyebrow">REPRODUCTOR OFICIAL</p><h2>Videos de YouTube</h2></div><span class="safe-chip">Sin descargas</span></div>
+        <form id="searchForm" class="search-row"><label class="sr-only" for="query">Buscar en YouTube</label><input id="query" type="search" placeholder="¿Qué querés mirar?" required><button class="primary-btn" type="submit">Buscar <span>↗</span></button></form>
+        <p class="hint">La búsqueda y reproducción se abren en YouTube. Se respetan sus anuncios, restricciones y condiciones; esta app no descarga videos de YouTube.</p>
+        <form id="youtubeUrlForm" class="search-row youtube-link-form"><label class="sr-only" for="youtubeUrl">Enlace de YouTube</label><input id="youtubeUrl" type="url" placeholder="O pegá acá un enlace de YouTube" required><button class="primary-btn" type="submit">Reproducir</button></form>
+        <div class="youtube-stage" id="youtubeStage"><div class="yt-icon">▶</div><p>Buscá un video o pegá un enlace para reproducirlo<br>en el reproductor oficial de YouTube.</p><button id="openYoutube" class="text-btn">Abrir YouTube ↗</button></div>
+      </section>
+      <section id="panel-local" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">EN ESTE DISPOSITIVO</p><h2>Reproducí tus archivos</h2></div><span class="safe-chip">Privado</span></div>
+        <p class="hint">Los archivos se abren localmente en tu navegador. No se suben a ningún servidor.</p>
+        <label class="dropzone" id="dropzone"><input id="fileInput" type="file" accept="video/*,audio/*" multiple><span class="upload-icon">＋</span><strong>Soltá tus videos acá</strong><span>o elegí archivos desde la PC</span><span class="format-list">MP4 · WebM · OGG · MP3 y formatos compatibles con tu navegador</span></label>
+        <div id="fileList" class="file-list" hidden></div>
+        <div id="localPlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="playerTitle"></div><video id="localPlayer" controls playsinline></video></div>
+      </section>
+      <section id="panel-url" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">CONTENIDO AUTORIZADO</p><h2>Enlace directo</h2></div><span class="safe-chip">URL directa</span></div>
+        <p class="hint">Pegá un enlace directo a un archivo de video o audio que tengas derecho a reproducir o descargar. No sirve para extraer videos desde páginas de terceros.</p>
+        <form id="urlForm" class="search-row"><label class="sr-only" for="mediaUrl">URL directa del archivo</label><input id="mediaUrl" type="url" placeholder="https://sitio.com/video.mp4" required><button class="primary-btn" type="submit">Abrir</button></form>
+        <div id="urlError" class="inline-error" hidden>Revisá que sea un enlace directo seguro que empiece con https://</div>
+        <div id="remotePlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="remoteTitle"></div><video id="remotePlayer" controls playsinline></video><a id="downloadLink" class="download-btn" href="#" download>Descargar archivo ↧</a><p class="hint small">La descarga depende de que el servidor permita acceso desde el navegador y ofrezca el archivo directamente.</p></div>
+      </section>
+      <section class="notice"><span class="notice-icon">i</span><p><b>Uso responsable</b><br>Usá solo contenido propio o con permiso. Los videos de YouTube se reproducen en el sitio oficial; esta app no evita DRM ni restricciones de acceso.</p></section>
+    </main>
+    <footer>LA CLAVE VIDEO <span>·</span> WEB PC <span>·</span> <span id="connectionStatus">Lista para usar</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
