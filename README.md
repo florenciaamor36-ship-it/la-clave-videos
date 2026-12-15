@@ -172,3 +172,9 @@ LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You c
 <a href="#start-of-content">↥ Scroll to top</a>
 </td></table>
 </div>
+
+## Búsqueda y descargas en la web
+
+La búsqueda no llama a servicios no oficiales: YouTube Data API requiere un proyecto y una clave gestionada por el propietario. No se incluye ninguna clave ni se expone una credencial en el JavaScript público. Por eso la búsqueda avisa de ese requisito. Al pegar una URL, la reproducción de video se hace con el iframe oficial de YouTube dentro de esta página; disponibilidad y restricciones dependen de YouTube y de cada video.
+
+La descarga directa usa `fetch` del navegador únicamente para URLs HTTPS que el usuario aporta. El host debe permitir CORS a este sitio; si no lo permite, el navegador bloquea el acceso al archivo y la app informa la limitación. No hay proxy/backend, no se descargan streams de YouTube, no se hace bypass de DRM ni se reenvían cookies o credenciales. Descargar solo material propio o con permiso.

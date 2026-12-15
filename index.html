@@ -20,18 +20,18 @@
     </header>
     <main id="inicio">
       <section class="hero">
-        <div class="hero-copy"><p class="eyebrow">TU CENTRO DE VIDEO</p><h1>Todo listo para<br><span>darle play.</span></h1><p class="intro">Buscá en YouTube, reproducí tus archivos desde la PC o abrí un enlace directo de video.</p></div>
+        <div class="hero-copy"><p class="eyebrow">TU CENTRO DE VIDEO</p><h1>Todo listo para<br><span>darle play.</span></h1><p class="intro">Buscá videos, reproducilos con el reproductor oficial o abrí archivos propios desde la PC.</p></div>
         <div class="hero-orb" aria-hidden="true"><div class="orb-inner">▶</div></div>
       </section>
       <nav class="tabs" aria-label="Secciones">
         <button class="tab active" data-panel="youtube">YouTube</button><button class="tab" data-panel="local">Mis archivos</button><button class="tab" data-panel="url">Enlace directo</button>
       </nav>
       <section id="panel-youtube" class="panel active">
-        <div class="section-heading"><div><p class="eyebrow">REPRODUCTOR OFICIAL</p><h2>Videos de YouTube</h2></div><span class="safe-chip">Sin descargas</span></div>
-        <form id="searchForm" class="search-row"><label class="sr-only" for="query">Buscar en YouTube</label><input id="query" type="search" placeholder="¿Qué querés mirar?" required><button class="primary-btn" type="submit">Buscar <span>↗</span></button></form>
-        <p class="hint">La búsqueda y reproducción se abren en YouTube. Se respetan sus anuncios, restricciones y condiciones; esta app no descarga videos de YouTube.</p>
+        <div class="section-heading"><div><p class="eyebrow">REPRODUCTOR OFICIAL</p><h2>Videos de YouTube</h2></div><span class="safe-chip">Reproductor oficial</span></div>
+        <form id="searchForm" class="search-row"><label class="sr-only" for="query">Buscar en YouTube</label><input id="query" type="search" placeholder="¿Qué querés mirar?" required><button class="primary-btn" type="submit">Buscar</button></form>
+        <p class="hint">La reproducción se realiza dentro de la app con el reproductor oficial. La búsqueda integrada requiere la YouTube Data API y una clave configurada por el propietario del proyecto; esta versión no tiene una. No descarga videos de YouTube.</p><p id="searchNotice" class="inline-error" role="status" hidden></p>
         <form id="youtubeUrlForm" class="search-row youtube-link-form"><label class="sr-only" for="youtubeUrl">Enlace de YouTube</label><input id="youtubeUrl" type="url" placeholder="O pegá acá un enlace de YouTube" required><button class="primary-btn" type="submit">Reproducir</button></form>
-        <div class="youtube-stage" id="youtubeStage"><div class="yt-icon">▶</div><p>Buscá un video o pegá un enlace para reproducirlo<br>en el reproductor oficial de YouTube.</p><button id="openYoutube" class="text-btn">Abrir YouTube ↗</button></div>
+        <div class="youtube-stage" id="youtubeStage"><div class="yt-icon">▶</div><p>Pegá el enlace de un video de YouTube para verlo acá<br>con el reproductor oficial.</p><button id="openYoutube" class="text-btn">Abrir YouTube ↗</button></div>
       </section>
       <section id="panel-local" class="panel">
         <div class="section-heading"><div><p class="eyebrow">EN ESTE DISPOSITIVO</p><h2>Reproducí tus archivos</h2></div><span class="safe-chip">Privado</span></div>
@@ -45,9 +45,9 @@
         <p class="hint">Pegá un enlace directo a un archivo de video o audio que tengas derecho a reproducir o descargar. No sirve para extraer videos desde páginas de terceros.</p>
         <form id="urlForm" class="search-row"><label class="sr-only" for="mediaUrl">URL directa del archivo</label><input id="mediaUrl" type="url" placeholder="https://sitio.com/video.mp4" required><button class="primary-btn" type="submit">Abrir</button></form>
         <div id="urlError" class="inline-error" hidden>Revisá que sea un enlace directo seguro que empiece con https://</div>
-        <div id="remotePlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="remoteTitle"></div><video id="remotePlayer" controls playsinline></video><a id="downloadLink" class="download-btn" href="#" download>Descargar archivo ↧</a><p class="hint small">La descarga depende de que el servidor permita acceso desde el navegador y ofrezca el archivo directamente.</p></div>
+        <div id="remotePlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="remoteTitle"></div><video id="remotePlayer" controls playsinline></video><a id="downloadLink" class="download-btn" href="#" download>Descargar archivo ↧</a><p id="downloadStatus" class="hint small" role="status" hidden></p><p class="hint small">La descarga solo funciona cuando el servidor del archivo permite solicitudes CORS desde esta app. No se emplean proxies. Los videos de YouTube no se descargan.</p></div>
       </section>
-      <section class="notice"><span class="notice-icon">i</span><p><b>Uso responsable</b><br>Usá solo contenido propio o con permiso. Los videos de YouTube se reproducen en el sitio oficial; esta app no evita DRM ni restricciones de acceso.</p></section>
+      <section class="notice"><span class="notice-icon">i</span><p><b>Uso responsable</b><br>Usá solo contenido propio o con permiso. YouTube se reproduce en su reproductor oficial. No se evitan DRM ni restricciones de acceso.</p></section>
     </main>
     <footer>LA CLAVE VIDEO <span>·</span> WEB PC <span>·</span> <span id="connectionStatus">Lista para usar</span></footer>
   </div>

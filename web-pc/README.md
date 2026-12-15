@@ -1,28 +1,180 @@
-# La Clave Video Web PC
+<div align="center">
+  <img src="assets/banners/gh-banner.png" width="auto" height="auto" alt="LibreTube">
 
-Primer prototipo de cliente web independiente, aislado en la carpeta `web-pc/` y en su propia rama. No reemplaza ni modifica el cliente Android.
+[![GPL-v3](assets/widgets/license-widget.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+</div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
 
-## Funciones de esta versión
+[![Matrix](assets/widgets/mat-widget.svg)](https://matrix.to/#/#LibreTube:matrix.org)
+[![Mastodon](assets/widgets/mast-widget.svg)](https://fosstodon.org/@libretube)
+[![Lemmy](assets/widgets/lemmy-widget.svg)](https://feddit.rocks/c/libretube)
 
-- Buscar en YouTube y abrir resultados en el sitio oficial.
-- Pegar un enlace de video de YouTube y reproducirlo mediante el reproductor oficial embebido (youtube-nocookie). La disponibilidad de inserción depende de YouTube y del video.
-- Reproducir video o audio seleccionado desde la PC, sin subirlo a un servidor.
-- Abrir y descargar una URL HTTPS que apunte directamente a un archivo al que el usuario tenga derecho de acceso. La descarga la controla el navegador y puede depender de CORS, cabeceras y configuración del servidor de origen.
-- Instalable como PWA en navegadores compatibles; recursos estáticos disponibles en caché una vez visitada con conexión.
+</div>
 
-## Límites deliberados
+> **Note** <br>
+> We don't accept feature or bug requests on these platforms. Kindly submit requests only on GitHub.
 
-No extrae ni descarga contenido desde YouTube ni desde otras páginas de terceros, no evita DRM, anuncios, autenticación ni restricciones regionales. La pestaña de YouTube usa los métodos oficiales y conserva las condiciones del servicio. No hay API key ni backend.
+</div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
 
-La app no puede reproducir todos los formatos: depende de los codecs admitidos por el navegador. Para archivos locales, el usuario puede abrirlos directamente desde su equipo.
+[<img src="assets/badges/fdrload.png" alt="Get it on F-Droid" width="30%">](https://f-droid.org/en/packages/com.github.libretube/)
+[<img src="assets/badges/izzyload.png" alt="Get it on IzzyOnDroid" width="30%">](https://apt.izzysoft.de/fdroid/index/apk/com.github.libretube)<br/>
+[<img src="assets/badges/ghload.png" alt="Get it on GitHub" width="30%">](https://github.com/libre-tube/LibreTube/releases/latest)
+[<img src="assets/badges/ghload-nightly.png" alt="Get it on GitHub (Nightly)" width="30%">](https://github.com/libre-tube/LibreTube/releases/tag/nightly)
 
-## Probar
+</div>
 
-Servir `web-pc/` con un servidor HTTP estático (por ejemplo, GitHub Pages). `file://` no permite instalar el service worker/PWA. Abrir `index.html`; las funciones de archivos locales funcionan en navegadores modernos.
+> **Note about Nightly builds** <br>
+> Nightly builds include features/fixes before the official release. Therefore, they are generally less stable than normal releases. Use nightly builds at your own risk.
 
-## Próximos pasos posibles
+<details>
+  <summary>📜️ Credits</summary>
 
-- Validar el diseño con la identidad visual final de La Clave.
-- Probar PWA en Chrome/Edge y Firefox en PC.
-- Agregar biblioteca local persistente solo tras definir UX y límites de almacenamiento.
-- Evaluar una API oficial de búsqueda si se decide usarla (requiere clave y gestión de cuota).
+<sub>Readme Design and Banners by [XelXen](https://github.com/XelXen)</sub> <br>
+<sub>Readme Screenshots by [ARBoyGo](https://github.com/ARBoyGo)</sub> <br>
+<sub>Readme Emoji is from [openmoji](https://openmoji.org)</sub>
+
+  <summary>Icons</summary>
+
+<sub>[Default App Icon](https://github.com/libre-tube/LibreTube/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png) by [XelXen](https://github.com/XelXen)</sub> <br>
+<sub>[Boosted Bird](https://github.com/libre-tube/LibreTube/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_bird_round.png) by [Margot Albert-Heuzey](https://margotdesign.ovh)</sub>
+
+</details>
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/about.svg"
+      height="30"
+      width="30">
+</sub>
+About
+</h2>
+
+YouTube has an extremely invasive [privacy policy](https://support.google.com/youtube/answer/10364219) which relies on using user data in unethical ways. They store a lot of your personal data - ranging from ideas, music taste, content, political opinions, and much more than you think.
+
+LibreTube aims at improving the users' privacy by being independent from Google and bypassing their data collection as much as possible. The app only sends the minimum amount of data necessary to ensure that the app works, e.g. it only loads the YouTube-video you want to play without tracking your behavior when using the app.
+
+If you have questions or need help, please make sure to read the [FAQ](https://libre-tube.github.io/#faq) before asking for help at the community channels. The [Matrix room](https://matrix.to/#/#LibreTube:matrix.org) is considered as the main communication channel, all other forums or social media accounts are maintained by volunteers from the community but not the developer(s).
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/phone.svg"
+      height="30"
+      width="30">
+</sub>
+Screenshots
+</h2>
+
+<div style="width:100%; display:flex; justify-content:space-between;">
+
+[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg" width=19% alt="Home">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg)
+[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg" width=19% alt="Home">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg)
+[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg" width=19% alt="Subscriptions">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg)
+[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.jpg" width=19% alt="Library">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.jpg)
+[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_9.jpg" width=19% alt="Channel Overview">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_9.jpg)
+
+* More screenshots can be found [here](https://github.com/libre-tube/LibreTube/blob/master/SCREEN_SHOT.md)
+
+</div>
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/feature.svg"
+      height="30"
+      width="30">
+</sub>
+Features
+</h2>
+
+- [x] No Ads or Tracking
+- [x] Subscriptions
+- [x] Subscription Groups
+- [x] User Playlists
+- [x] Playlist Bookmarks
+- [x] Watch/Search History
+- [x] Downloads
+- [x] Background playback
+- [x] User Accounts via [Piped](https://github.com/TeamPiped/Piped) (optional)
+- [x] [SponsorBlock](https://sponsor.ajay.app/) - skip sponsored segments in videos
+- [x] [ReturnYouTubeDislike](https://www.returnyoutubedislike.com/) - provides video dislike statistics
+- [x] [DeArrow](https://dearrow.ajay.app/) - provides better titles and thumbnails
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/community.svg"
+      height="30"
+      width="30">
+</sub>
+Contributing
+</h2>
+
+For information on how to contribute, please check the [contribution guide](./CONTRIBUTING.md).
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/donate.svg"
+      height="30"
+      width="30">
+</sub>
+Donate
+</h2>
+
+Donations can be made at:
+* <https://github.com/sponsors/Bnyro>
+* <https://liberapay.com/Bnyro>
+* Monero (XMR): 47jAx7jMFo5iqy9VgDH98qL1bSK4kr6Pxi7HKWcRwsxbVYJdjxJtyrwXeAUa5MutvcQUmWMBfvAKnPAutDHvWEymUgLm5v8
+* Ethereum (ETH): 0x599909f54CdC18B997Be8F032341d1Fb14BF4F39
+
+Contributions in any form are welcome!
+
+<h2 align="left">
+📝 Translations
+</h2>
+
+<a href="https://hosted.weblate.org/projects/libretube/#languages">
+<img src="https://hosted.weblate.org/widgets/libretube/-/287x66-grey.png" alt="Translation status" />
+</a>
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/ltvnp.svg"
+      height="30"
+      width="30">
+</sub>
+Differences to NewPipe
+</h2>
+
+LibreTube's main difference to NewPipe is that it has a much stronger focus on user experience. LibreTube uses the modern [Material 3 Expressive](https://m3.material.io) design, supports external APIs such as SponsorBlock, ReturnYouTubeDislike, or DeArrow, and allows you to synchronize your user data across devices, e.g. via Piped. <!-- TODO: replace with LibreTube sync server -->
+
+While LibreTube only supports content from YouTube, NewPipe also allows the use of other platforms like SoundCloud, PeerTube, Bandcamp and media.ccc.de.
+
+Both, LibreTube and NewPipe, are great clients for watching YouTube videos. There's no general answer about which one is better, just try them both and see which one fits you best.
+
+<h2 align="left">
+<sub>
+<img  src="assets/readme/privacy.svg"
+      height="30"
+      width="30">
+</sub>
+Privacy Policy and Disclaimer
+</h2>
+
+
+LibreTube aims to protect the privacy of its users. [Our Privacy Policy](/PRIVACY_POLICY.md) gives detailed information on which data the app stores in order to work, how it is being used, and how the project protects your personal information. It is recommended to read the privacy policy of LibreTube as well as the privacy policy of the instance you have chosen inside the app.
+
+## License
+[![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
+
+LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
+[GNU General Public License version 3 or later](https://www.gnu.org/licenses/gpl.html) published by the
+[Free Software Foundation](https://www.fsf.org/).
+
+<div align="right">
+<table><td>
+<a href="#start-of-content">↥ Scroll to top</a>
+</td></table>
+</div>
+
+## Búsqueda y descargas en la web
+
+La búsqueda no llama a servicios no oficiales: YouTube Data API requiere un proyecto y una clave gestionada por el propietario. No se incluye ninguna clave ni se expone una credencial en el JavaScript público. Por eso la búsqueda avisa de ese requisito. Al pegar una URL, la reproducción de video se hace con el iframe oficial de YouTube dentro de esta página; disponibilidad y restricciones dependen de YouTube y de cada video.
+
+La descarga directa usa `fetch` del navegador únicamente para URLs HTTPS que el usuario aporta. El host debe permitir CORS a este sitio; si no lo permite, el navegador bloquea el acceso al archivo y la app informa la limitación. No hay proxy/backend, no se descargan streams de YouTube, no se hace bypass de DRM ni se reenvían cookies o credenciales. Descargar solo material propio o con permiso.
