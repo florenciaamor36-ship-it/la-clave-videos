@@ -43,11 +43,11 @@
         <div id="localPlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="playerTitle"></div><video id="localPlayer" controls playsinline></video></div>
       </section>
       <section id="panel-url" class="panel">
-        <div class="section-heading"><div><p class="eyebrow">CONTENIDO AUTORIZADO</p><h2>Enlace directo</h2></div><span class="safe-chip">URL directa</span></div>
-        <p class="hint">Pegá un enlace directo a un archivo de video o audio que tengas derecho a reproducir o descargar. No sirve para extraer videos desde páginas de terceros.</p>
+        <div class="section-heading"><div><p class="eyebrow">CONTENIDO AUTORIZADO</p><h2>Reproducir archivo por enlace</h2></div><span class="safe-chip">URL directa</span></div>
+        <p class="hint">Pegá un enlace HTTPS directo a un archivo de audio o video que tengas derecho a reproducir. No sirve para extraer ni descargar videos desde páginas de terceros.</p>
         <form id="urlForm" class="search-row"><label class="sr-only" for="mediaUrl">URL directa del archivo</label><input id="mediaUrl" type="url" placeholder="https://sitio.com/video.mp4" required><button class="primary-btn" type="submit">Abrir</button></form>
         <div id="urlError" class="inline-error" hidden>Revisá que sea un enlace directo seguro que empiece con https://</div>
-        <div id="remotePlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="remoteTitle"></div><video id="remotePlayer" controls playsinline></video><a id="downloadLink" class="download-btn" href="#" download>Descargar archivo ↧</a><p id="downloadStatus" class="hint small" role="status" hidden></p><p class="hint small">La descarga solo funciona cuando el servidor del archivo permite solicitudes CORS desde esta app. No se emplean proxies. Los videos de YouTube no se descargan.</p></div>
+        <div id="remotePlayerWrap" class="local-player-wrap" hidden><div class="player-title" id="remoteTitle"></div><video id="remotePlayer" controls playsinline></video><p class="hint small">Este reproductor solo reproduce el enlace; no ofrece descarga. Los videos de YouTube se reproducen únicamente en el reproductor oficial y no se descargan.</p></div>
       </section>
       <section class="notice"><span class="notice-icon">i</span><p><b>Uso responsable</b><br>Usá solo contenido propio o con permiso. YouTube se reproduce en su reproductor oficial. No se evitan DRM ni restricciones de acceso.</p></section>
     </main>
