@@ -11,7 +11,7 @@ constraintlayout = "2.2.1"
 loggingInterceptor = "5.3.2"
 material = "1.14.0"
 navigation = "2.9.8"
-newpipeextractor = "main-SNAPSHOT"
+newpipeextractor = "cc7dcb25e896ec937bde86e034760bef106542a1"
 preference = "1.2.1"
 extJunit = "1.3.0"
 espresso = "3.7.0"
@@ -61,7 +61,7 @@ androidx-media3-exoplayer-dash = { group = "androidx.media3", name="media3-exopl
 androidx-media3-session = { group="androidx.media3", name="media3-session", version.ref="media3" }
 androidx-media3-ui = { group="androidx.media3", name="media3-ui", version.ref="media3" }
 androidx-media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
-newpipeextractor = { module = "com.github.InfinityLoop1308.PipePipeExtractor:extractor", version.ref = "newpipeextractor" }
+newpipeextractor = { module = "com.github.florenciaamor36-ship-it.clave-video-newpipe-extractor:extractor", version.ref = "newpipeextractor" }
 square-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 desugaring = { group = "com.android.tools", name = "desugar_jdk_libs_nio", version.ref = "desugaring" }
