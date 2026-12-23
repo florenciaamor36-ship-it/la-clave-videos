@@ -45,6 +45,8 @@ import org.schabi.newpipe.extractor.localization.ContentCountry
 import org.schabi.newpipe.extractor.playlist.PlaylistInfo
 import org.schabi.newpipe.extractor.playlist.PlaylistInfoItem
 import org.schabi.newpipe.extractor.search.SearchInfo
+import org.schabi.newpipe.extractor.services.youtube.sabr.YoutubeSabrInfo
+import org.schabi.newpipe.extractor.stream.DeliveryMethod
 import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor
 import org.schabi.newpipe.extractor.stream.AudioStream
 import org.schabi.newpipe.extractor.stream.ContentAvailability
@@ -288,6 +290,9 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
         val respAsync = async {
             StreamInfo.getInfo("$YOUTUBE_FRONTEND_URL/watch?v=$videoId")
         }
+        val sabrInfo = (resp.audioStreams + resp.videoOnlyStreams + resp.videoStreams)
+            .firstOrNull { it.deliveryMethod == DeliveryMethod.SABR }
+            ?.deliveryMethodInfo as? YoutubeSabrInfo
         val dislikesAsync = async {
             if (PlayerHelper.localRYD) runCatching {
                 RetrofitInstance.externalApi.getVotes(videoId).dislikes
@@ -360,8 +365,8 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
             // currently, isShortFormContent always seems to return false
             isShort = resp.isShortFormContent || (resp.videoStreams + resp.videoOnlyStreams)
                 .firstOrNull()?.let { it.height > it.width } ?: false,
-            serverAbrStreamingUrl = resp.serverAbrStreamingUrl,
-            videoPlaybackUstreamerConfig = resp.ustreamerConfig,
+            serverAbrStreamingUrl = sabrInfo?.serverAbrStreamingUrl,
+            videoPlaybackUstreamerConfig = sabrInfo?.videoPlaybackUstreamerConfig,
         )
     }
 
