@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [zapia/update-newpipe-extractor]
-    paths: [.github/workflows/zapia-signed-verify.yml]
+    paths:
+      - .github/workflows/zapia-signed-verify.yml
+      - app/build.gradle.kts
+      - gradle/libs.versions.toml
 permissions:
   contents: read
   actions: write
