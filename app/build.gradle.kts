@@ -165,7 +165,9 @@ dependencies {
     implementation(libs.google.protobuf.kotlin.lite)
 
     /* NewPipe Extractor */
-    implementation(libs.newpipeextractor)
+    implementation(libs.newpipeextractor) {
+        exclude(group = "com.google.protobuf", module = "protobuf-java")
+    }
 
 
     /* Coil */
