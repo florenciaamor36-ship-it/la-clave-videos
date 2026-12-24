@@ -28,8 +28,11 @@ jobs:
         run: |
           git clone --depth 1 --branch v14.0.7 https://github.com/darwinsin822/Elegant.git elegant-source
           test "$(git -C elegant-source rev-parse HEAD)" = "c5213d90e1a9bb104d75508f75bdf5d9ba922cf2"
-          git -C elegant-source submodule update --init --recursive
-          test -d elegant-source/opusDecoder/src/main/jni/libopus
+          git -C elegant-source submodule update --init --recursive || true
+          if [ ! -f elegant-source/opusDecoder/src/main/jni/libopus/CMakeLists.txt ]; then
+            git clone --depth 1 --branch v1.5.2 https://github.com/xiph/opus.git elegant-source/opusDecoder/src/main/jni/libopus
+          fi
+          test -f elegant-source/opusDecoder/src/main/jni/libopus/CMakeLists.txt
 
       - name: Adapt app identity and monotonic version for Clave Video update
         working-directory: elegant-source
