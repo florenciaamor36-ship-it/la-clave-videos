@@ -26,8 +26,10 @@ jobs:
 
       - name: Fetch Elegant v14.0.7 source
         run: |
-          git clone --depth 1 --recurse-submodules --shallow-submodules --branch v14.0.7 https://github.com/darwinsin822/Elegant.git elegant-source
+          git clone --depth 1 --branch v14.0.7 https://github.com/darwinsin822/Elegant.git elegant-source
           test "$(git -C elegant-source rev-parse HEAD)" = "c5213d90e1a9bb104d75508f75bdf5d9ba922cf2"
+          git -C elegant-source submodule update --init --recursive
+          test -d elegant-source/opusDecoder/src/main/jni/libopus
 
       - name: Adapt app identity and monotonic version for Clave Video update
         working-directory: elegant-source
@@ -67,7 +69,7 @@ jobs:
         run: |
           mkdir -p unsigned
           cp elegant-source/androidApp/build/outputs/apk/release/*.apk unsigned/La-Clave-Musica-unsigned.apk
-          git -C elegant-source rev-parse HEAD > unsigned/ELEGANT-SOURCE-COMMIT.txt
+          printf '%s\n' 'c5213d90e1a9bb104d75508f75bdf5d9ba922cf2' > unsigned/ELEGANT-SOURCE-COMMIT.txt
           printf '%s\n' 'Base source: darwinsin822/Elegant tag v14.0.7 (commit c5213d90e1a9bb104d75508f75bdf5d9ba922cf2), GPL-3.0.' 'Build changes: package ar.com.laclave.videos; versionCode 80; versionName 33.0.0-clave-musica; app label La Clave Música; upstream updater disabled.' 'This source archive includes the modified corresponding source and build workflow recipe. Publish it alongside any distribution of the APK.' > unsigned/SOURCE-NOTICE.txt
           cp .github/workflows/build-elegant-music-update.yml unsigned/BUILD-WORKFLOW.yml
           tar -czf unsigned/La-Clave-Musica-corresponding-source.tar.gz -C elegant-source . --exclude=.git --exclude=.gradle --exclude='*/build' --exclude='**/build'
