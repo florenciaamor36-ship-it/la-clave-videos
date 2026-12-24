@@ -23,8 +23,6 @@ jobs:
           java-version: '25'
           cache: gradle
 
-      - name: Install Android SDK components
-        uses: android-actions/setup-android@v3
 
       - name: Fetch Elegant v14.0.7 source
         run: |
@@ -56,12 +54,13 @@ jobs:
               raise SystemExit('Expected Elegant appVersion pin not found')
           p.write_text(s.replace('appVersion=14.0.5', 'appVersion=33.0.0-clave-musica', 1))
           PY
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;4.1.2"
           grep -nE 'applicationId =|versionCode =|appLabel|UPDATER_ENABLED|UPSTREAM_UPDATES_BLOCKED' androidApp/build.gradle.kts
           grep '^appVersion=' gradle.properties
 
       - name: Build release APK
         working-directory: elegant-source
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
         run: ./gradlew :androidApp:assembleRelease --no-daemon --max-workers=1
 
       - name: Package unsigned APK and corresponding GPL source
