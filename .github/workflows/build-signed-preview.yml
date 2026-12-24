@@ -29,6 +29,11 @@ jobs:
           git clone --depth 1 --branch v14.0.7 https://github.com/darwinsin822/Elegant.git elegant-source
           test "$(git -C elegant-source rev-parse HEAD)" = "c5213d90e1a9bb104d75508f75bdf5d9ba922cf2"
           git -C elegant-source submodule update --init --recursive || true
+          if [ ! -f elegant-source/metroproto/listentogether.proto ]; then
+            mkdir -p elegant-source/metroproto
+            curl -fsSL https://raw.githubusercontent.com/MetrolistGroup/metroproto/c65557e90e90c23e62101e69bbdc98af9f6c7ce5/listentogether.proto -o elegant-source/metroproto/listentogether.proto
+          fi
+          test -f elegant-source/metroproto/listentogether.proto
           if [ ! -f elegant-source/opusDecoder/src/main/jni/libopus/CMakeLists.txt ]; then
             git clone --depth 1 --branch v1.5.2 https://github.com/xiph/opus.git elegant-source/opusDecoder/src/main/jni/libopus
           fi
