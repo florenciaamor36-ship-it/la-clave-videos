@@ -39,6 +39,31 @@ jobs:
           fi
           test -f elegant-source/opusDecoder/src/main/jni/libopus/CMakeLists.txt
 
+      - name: Patch API drift in optional ReChord download extras
+        working-directory: elegant-source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('androidApp/src/main/kotlin/com/metrolist/android/playback/rechord/ReChordDownloadSettingsDialog.kt')
+          s = p.read_text()
+          replacements = {
+              'MetrolistIcons.ArrowBack': 'MetrolistIcons.AutoMirrored.Filled.ArrowBack',
+              'MetrolistIcons.QueueMusic': 'MetrolistIcons.AutoMirrored.Filled.QueueMusic',
+          }
+          for old, new in replacements.items():
+              if old not in s:
+                  raise SystemExit(f'Expected icon reference not found: {old}')
+              s = s.replace(old, new, 1)
+          p.write_text(s)
+          p = Path('androidApp/src/main/kotlin/com/metrolist/android/playback/rechord/ReChordLocalDownloader.kt')
+          s = p.read_text()
+          s = s.replace('import com.metrolist.shared.youtube.extraction.models.forAudioDownload\n', '')
+          old = 'song.toContentHints().forAudioDownload(preferSabr = false)'
+          if old not in s:
+              raise SystemExit('Expected InnerTubeX audio-download helper use was not found')
+          p.write_text(s.replace(old, 'song.toContentHints(wantVideo = false)', 1))
+          PY
+
       - name: Adapt app identity and monotonic version for Clave Video update
         working-directory: elegant-source
         run: |
