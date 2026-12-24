@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout Clave Video branch and build recipe
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
