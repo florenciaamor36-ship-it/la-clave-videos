@@ -105,7 +105,7 @@ jobs:
           printf '%s\n' 'c5213d90e1a9bb104d75508f75bdf5d9ba922cf2' > unsigned/ELEGANT-SOURCE-COMMIT.txt
           printf '%s\n' 'Base source: darwinsin822/Elegant tag v14.0.7 (commit c5213d90e1a9bb104d75508f75bdf5d9ba922cf2), GPL-3.0.' 'Build changes: package ar.com.laclave.videos; versionCode 80; versionName 33.0.0-clave-musica; app label La Clave Música; upstream updater disabled.' 'This source archive includes the modified corresponding source and build workflow recipe. Publish it alongside any distribution of the APK.' > unsigned/SOURCE-NOTICE.txt
           cp .github/workflows/build-elegant-music-update.yml unsigned/BUILD-WORKFLOW.yml
-          tar -czf unsigned/La-Clave-Musica-corresponding-source.tar.gz -C elegant-source . --exclude=.git --exclude=.gradle --exclude='*/build' --exclude='**/build'
+          tar --exclude=.git --exclude=.gradle --exclude='*/build' --exclude='**/build' -czf unsigned/La-Clave-Musica-corresponding-source.tar.gz -C elegant-source .
 
       - uses: actions/upload-artifact@v4
         with:
