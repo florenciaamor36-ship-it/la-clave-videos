@@ -1,4 +1,4 @@
-name: Build permanently signed preview APK
+name: Build La Clave Música update from Elegant
 
 on:
   workflow_dispatch:
@@ -8,31 +8,118 @@ permissions:
 
 jobs:
   build:
-    name: Build and sign APK with persistent release key
+    name: Build GPL source without signing secrets
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout Clave Video branch and build recipe
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
           cache: gradle
+
+      - name: Install Android SDK components
+        uses: android-actions/setup-android@v3
+
+      - name: Fetch Elegant v14.0.7 source
+        run: |
+          git clone --depth 1 --recurse-submodules --shallow-submodules --branch v14.0.7 https://github.com/darwinsin822/Elegant.git elegant-source
+          test "$(git -C elegant-source rev-parse HEAD)" = "c5213d90e1a9bb104d75508f75bdf5d9ba922cf2"
+
+      - name: Adapt app identity and monotonic version for Clave Video update
+        working-directory: elegant-source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('androidApp/build.gradle.kts')
+          s = p.read_text()
+          changes = {
+              'applicationId = "com.elegant.music"': 'applicationId = "ar.com.laclave.videos"',
+              'versionCode = 159': 'versionCode = 80',
+              'manifestPlaceholders["appLabel"] = "Elegant"': 'manifestPlaceholders["appLabel"] = "La Clave Música"',
+              'buildConfigField("Boolean", "UPDATER_ENABLED", "true")': 'buildConfigField("Boolean", "UPDATER_ENABLED", "false")',
+              'buildConfigField("Boolean", "UPSTREAM_UPDATES_BLOCKED", "false")': 'buildConfigField("Boolean", "UPSTREAM_UPDATES_BLOCKED", "true")',
+          }
+          for old, new in changes.items():
+              if old not in s:
+                  raise SystemExit(f'Expected source setting not found: {old}')
+              s = s.replace(old, new, 1)
+          p.write_text(s)
+          p = Path('gradle.properties')
+          s = p.read_text()
+          if 'appVersion=14.0.5' not in s:
+              raise SystemExit('Expected Elegant appVersion pin not found')
+          p.write_text(s.replace('appVersion=14.0.5', 'appVersion=33.0.0-clave-musica', 1))
+          PY
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;4.1.2"
+          grep -nE 'applicationId =|versionCode =|appLabel|UPDATER_ENABLED|UPSTREAM_UPDATES_BLOCKED' androidApp/build.gradle.kts
+          grep '^appVersion=' gradle.properties
+
       - name: Build release APK
-        run: ./gradlew assembleRelease --no-daemon
-      - name: Sign APK
+        working-directory: elegant-source
+        run: ./gradlew :androidApp:assembleRelease --no-daemon --max-workers=1
+
+      - name: Package unsigned APK and corresponding GPL source
+        run: |
+          mkdir -p unsigned
+          cp elegant-source/androidApp/build/outputs/apk/release/*.apk unsigned/La-Clave-Musica-unsigned.apk
+          git -C elegant-source rev-parse HEAD > unsigned/ELEGANT-SOURCE-COMMIT.txt
+          printf '%s\n' 'Base source: darwinsin822/Elegant tag v14.0.7 (commit c5213d90e1a9bb104d75508f75bdf5d9ba922cf2), GPL-3.0.' 'Build changes: package ar.com.laclave.videos; versionCode 80; versionName 33.0.0-clave-musica; app label La Clave Música; upstream updater disabled.' 'This source archive includes the modified corresponding source and build workflow recipe. Publish it alongside any distribution of the APK.' > unsigned/SOURCE-NOTICE.txt
+          cp .github/workflows/build-elegant-music-update.yml unsigned/BUILD-WORKFLOW.yml
+          tar -czf unsigned/La-Clave-Musica-corresponding-source.tar.gz -C elegant-source . --exclude=.git --exclude=.gradle --exclude='*/build' --exclude='**/build'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-elegant-build-${{ github.run_number }}
+          path: unsigned/*
+          if-no-files-found: error
+          retention-days: 30
+
+  sign:
+    name: Sign in a clean job with Clave Video release key
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download unsigned build and source
+        uses: actions/download-artifact@v4
+        with:
+          name: unsigned-elegant-build-${{ github.run_number }}
+          path: unsigned
+
+      - name: Install Android SDK build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Sign APK with Clave Video release key
         uses: ilharp/sign-android-release@v2
         id: sign
         with:
+          releaseDir: unsigned
           signingKey: ${{ secrets.ANDROID_RELEASE_SIGNING_KEY }}
           keyAlias: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
           keyStorePassword: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
           keyPassword: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
-          buildToolsVersion: 35.0.0
-      - name: Rename signed APK
-        run: cp "${{ steps.sign.outputs.signedFile }}" "Clave-Video-release.apk"
+          buildToolsVersion: 37.0.0
+
+      - name: Verify package, update version and release certificate
+        run: |
+          set -euo pipefail
+          APK="${{ steps.sign.outputs.signedFile }}"
+          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$APK" | tee badging.txt
+          grep -F "package: name='ar.com.laclave.videos' versionCode='80' versionName='33.0.0-clave-musica'" badging.txt
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$APK" | tee signer.txt
+          grep -F 'Signer #1 certificate SHA-256 digest: 8c7b03a324f8d0d20af32ba1b6979cabfb1ad43e52eb6ed664e0ef3f386c5e6b' signer.txt
+          mkdir -p final
+          cp "$APK" final/La-Clave-Musica-update.apk
+          cp unsigned/La-Clave-Musica-corresponding-source.tar.gz final/
+          cp unsigned/ELEGANT-SOURCE-COMMIT.txt unsigned/SOURCE-NOTICE.txt unsigned/BUILD-WORKFLOW.yml final/
+          sha256sum final/La-Clave-Musica-update.apk | tee final/APK-SHA256.txt
+
       - uses: actions/upload-artifact@v4
         with:
-          name: clave-video-release-signed-${{ github.run_number }}
-          path: Clave-Video-release.apk
+          name: la-clave-musica-update-${{ github.run_number }}
+          path: final/*
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
