@@ -34,7 +34,7 @@ android {
         applicationId = "ar.com.laclave.videos"
         minSdk = 26
         targetSdk = 36
-        versionCode = 78
+        versionCode = 79
         versionName = "32.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resValue("string", "app_name", "Clave Video")
