@@ -22,8 +22,10 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
-      - name: Install Android SDK tools
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform and build tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;35.0.0"
       - name: Fetch official PipePipe v5.7.1 and pinned submodules
         run: |
           git clone --depth 1 --recurse-submodules --branch v5.7.1 https://github.com/InfinityLoop1308/PipePipe.git "$RUNNER_TEMP/PipePipe"
