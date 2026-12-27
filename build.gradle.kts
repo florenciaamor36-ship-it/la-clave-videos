@@ -1,4 +1,5 @@
 plugins {
+    alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.androidTest) apply false
     alias(libs.plugins.baselineprofile) apply false
     alias(libs.plugins.androidApplication) apply false
