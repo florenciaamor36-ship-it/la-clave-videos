@@ -1,0 +1,97 @@
+name: Build PipePipe as a Clave Video update
+
+on:
+  push:
+    branches:
+      - zapia/pipepipe-full-replacement
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and validate Clave Video 33.0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branding and existing build config
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Install Android SDK tools
+        uses: android-actions/setup-android@v3
+      - name: Fetch official PipePipe v5.7.1 and pinned submodules
+        run: |
+          git clone --depth 1 --recurse-submodules --branch v5.7.1 https://github.com/InfinityLoop1308/PipePipe.git "$RUNNER_TEMP/PipePipe"
+          test -d "$RUNNER_TEMP/PipePipe/PipePipeClient/app"
+          test -d "$RUNNER_TEMP/PipePipe/PipePipeExtractor"
+      - name: Apply Clave Video package, branding and update version
+        env:
+          PIPE_ROOT: ${{ runner.temp }}/PipePipe
+          BRAND_ROOT: ${{ github.workspace }}/app/src/main/res
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          client=Path(os.environ['PIPE_ROOT'])/'PipePipeClient'
+          gradle=client/'app'/'build.gradle'
+          text=gradle.read_text()
+          replacements={
+              'applicationId "InfinityLoop1309.NewPipeEnhanced"':'applicationId "ar.com.laclave.videos"',
+              'def baseVersionCode = 1115':'def baseVersionCode = 1120',
+              'def appVersionName = "5.7.1"':'def appVersionName = "33.0"',
+              'resValue "string", "app_name", "PipePipe"':'resValue "string", "app_name", "Clave Video"',
+              'enable true':'enable false',
+          }
+          for old,new in replacements.items():
+              if old not in text: raise SystemExit('Upstream setting did not match: '+old)
+              text=text.replace(old,new,1)
+          gradle.write_text(text)
+          source=Path(os.environ['BRAND_ROOT'])
+          dest=client/'app'/'src'/'main'/'res'
+          for folder in source.glob('mipmap-*'):
+              out=dest/folder.name
+              out.mkdir(parents=True,exist_ok=True)
+              for f in folder.rglob('*'):
+                  if f.is_file() and f.name.startswith('ic_launcher'):
+                      target=out/f.relative_to(folder)
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copy2(f,target)
+          mono=source/'drawable'/'ic_launcher_monochrome.xml'
+          if mono.exists(): shutil.copy2(mono,dest/'drawable'/'ic_launcher_monochrome.xml')
+          print('Configured package ar.com.laclave.videos; versionCode 1120; app name Clave Video; existing app launcher art; universal APK.')
+          PY
+      - name: Build signed release APK
+        working-directory: ${{ runner.temp }}/PipePipe/PipePipeClient
+        env:
+          KEY_PATH: ${{ runner.temp }}/clave-video-release.keystore
+          KEY_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+        run: |
+          test -n "$KEY_STORE_PASSWORD"
+          printf '%s' '${{ secrets.ANDROID_RELEASE_SIGNING_KEY }}' | base64 -d > "$KEY_PATH"
+          test -s "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          ./gradlew assembleRelease --no-daemon
+      - name: Verify package, version and release certificate
+        working-directory: ${{ runner.temp }}/PipePipe/PipePipeClient
+        run: |
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)
+          test -n "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='ar.com.laclave.videos' versionCode='1120' versionName='33.0'"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-cert.txt"
+          grep -Eiq 'Signer #1 certificate SHA-256 digest: 8c7b03a324f8d0d20af32ba1b6979cabfb1ad43e52eb6ed664e0ef3f386c5e6b' "$RUNNER_TEMP/apk-cert.txt"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$APK" "$GITHUB_WORKSPACE/out/Clave-Video-33.0-pipepipe.apk"
+      - name: Upload validated APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Clave-Video-33.0-PipePipe-update
+          path: out/Clave-Video-33.0-pipepipe.apk
+          if-no-files-found: error
+          retention-days: 30
