@@ -83,9 +83,29 @@ jobs:
           test -n "$APK"
           BT=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)
           test -n "$BT"
-          "$ANDROID_HOME/build-tools/$BT/aapt" dump badging "$APK" | grep -F "package: name='ar.com.laclave.videos' versionCode='1120' versionName='33.0'"
+          "$ANDROID_HOME/build-tools/$BT/aapt" dump badging "$APK" > "$RUNNER_TEMP/apk-badging.txt"
+          python3 - <<'PYVERIFY'
+          import re
+          s=open(__import__('os').environ['RUNNER_TEMP']+'/apk-badging.txt').read()
+          m=re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'",s)
+          if not m: raise SystemExit('APK package metadata missing')
+          pkg,vc,name=m.groups()
+          print(f'APK package={pkg}, versionCode={vc}, versionName={name}')
+          if pkg != 'ar.com.laclave.videos': raise SystemExit('Wrong package name')
+          if int(vc) <= 79: raise SystemExit('APK versionCode is not newer than Clave Video 32.7')
+          if name != '33.0': raise SystemExit('Unexpected branded versionName')
+          PYVERIFY
           "$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-cert.txt"
-          grep -Eiq 'Signer #1 certificate SHA-256 digest: 8c7b03a324f8d0d20af32ba1b6979cabfb1ad43e52eb6ed664e0ef3f386c5e6b' "$RUNNER_TEMP/apk-cert.txt"
+          python3 - <<'PYCERT'
+          import re
+          s=open(__import__('os').environ['RUNNER_TEMP']+'/apk-cert.txt').read()
+          m=re.search(r'Signer #1 certificate SHA-256 digest:\s*([0-9a-fA-F:]+)',s)
+          if not m: raise SystemExit('APK signer certificate digest missing')
+          actual=re.sub(r'[^0-9a-fA-F]','',m.group(1)).lower()
+          expected='8c7b03a324f8d0d20af32ba1b6979cabfb1ad43e52eb6ed664e0ef3f386c5e6b'
+          print('APK signing certificate matches existing Clave Video release key:',actual==expected)
+          if actual != expected: raise SystemExit('APK is not signed with the existing Clave Video release certificate')
+          PYCERT
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp "$APK" "$GITHUB_WORKSPACE/out/Clave-Video-33.0-pipepipe.apk"
       - name: Upload validated APK
