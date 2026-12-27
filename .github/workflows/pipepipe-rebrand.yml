@@ -20,12 +20,8 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: gradle
-      - name: Install Android SDK platform and build tools
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;35.0.0"
       - name: Fetch official PipePipe v5.7.1 and pinned submodules
         run: |
           git clone --depth 1 --recurse-submodules --branch v5.7.1 https://github.com/InfinityLoop1308/PipePipe.git "$RUNNER_TEMP/PipePipe"
@@ -85,8 +81,10 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)
           test -n "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='ar.com.laclave.videos' versionCode='1120' versionName='33.0'"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-cert.txt"
+          BT=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)
+          test -n "$BT"
+          "$ANDROID_HOME/build-tools/$BT/aapt" dump badging "$APK" | grep -F "package: name='ar.com.laclave.videos' versionCode='1120' versionName='33.0'"
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-cert.txt"
           grep -Eiq 'Signer #1 certificate SHA-256 digest: 8c7b03a324f8d0d20af32ba1b6979cabfb1ad43e52eb6ed664e0ef3f386c5e6b' "$RUNNER_TEMP/apk-cert.txt"
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp "$APK" "$GITHUB_WORKSPACE/out/Clave-Video-33.0-pipepipe.apk"
